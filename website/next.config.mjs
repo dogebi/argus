@@ -4,7 +4,10 @@ import { networkInterfaces } from "node:os";
 const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
+const basePath = process.env.ARGUS_BASE_PATH ?? "/argus";
+
 export default withMDX({
+  basePath,
   // A static site: Cloudflare serves the exported files, there is no server.
   output: "export",
   trailingSlash: true,
